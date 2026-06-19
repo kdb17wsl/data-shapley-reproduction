@@ -7,18 +7,24 @@
 ## Project Structure
 
 ```
-datasply/
 ├── datashapley/
-│   ├── tmc_shapley.py        # TMC-Shapley 主算法
-│   ├── gradient_shapley.py   # 基于梯度的近似（需 PyTorch，可选）
-│   └── utils.py              # 数据移除 + 绘图工具
+│   ├── __init__.py
+│   ├── tmc_shapley.py            # TMC-Shapley 主算法（截断蒙特卡洛）
+│   ├── gradient_shapley.py       # 梯度近似版本（需 PyTorch，可选）
+│   └── utils.py                  # 数据移除 + 绘图工具
 ├── experiments/
-│   ├── run.py                # 最小可复现脚本
-│   └── mnist_lr.py           # 完整实验（digits / MNIST）
-├── outputs/                  # 实验产出（.npy + .png）
+│   ├── run.py                    # 最小可复现脚本（digits 子采样）
+│   └── mnist_lr.py               # 完整实验（digits / MNIST）
+├── outputs/
+│   ├── shapley_values.npy        # 每个训练样本的 Shapley 值
+│   ├── shapley_histogram.png     # Shapley 值分布
+│   └── removal_experiment.png    # 论文 Figure 2 复现
+├── Data Shapley, Equitable Valuation of Data for Machine Learning.pdf  # 原论文
+├── CLAUDE.md
+├── REPORT.md                     # 详细实验报告
+├── README.md
 ├── requirements.txt
-├── REPORT.md                 # 详细实验报告
-└── README.md
+└── .gitignore
 ```
 
 ## Setup
